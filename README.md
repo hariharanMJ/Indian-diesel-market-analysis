@@ -45,6 +45,7 @@ The project follows the Medallion Architecture.
 | Gold | Analytical views | Fuel-family mapping, market metrics and reporting datasets |
 
 
+```mermaid
 flowchart TD
     A["Kaggle CSV Datasets"] --> B["Snowflake Snowsight<br/>Manual CSV Upload"]
     B --> C["BRONZE<br/>Raw Tables"]
@@ -52,8 +53,7 @@ flowchart TD
     D --> E["Data Quality<br/>Validation Checks"]
     D --> F["GOLD<br/>Analytical Views"]
     F --> G["Snowsight Dashboard"]
-    G --> H["Market Trends<br/>State Analysis<br/>Vehicle Segments<br/>Manufacturer Analysis"]
-
+```
 
 ### Data Pipeline
 
