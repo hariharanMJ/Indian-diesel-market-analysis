@@ -1,78 +1,129 @@
 # Indian Diesel Market Analysis — Snowflake Data Engineering Project
 
+An end-to-end Data Engineering portfolio project demonstrating data ingestion, data transformation, data quality validation and analytical data modelling using Snowflake SQL.
 
-# Indian Diesel Vehicle Market Analysis (2021–2025)
-
-An end-to-end **Data Engineering portfolio project** demonstrating data ingestion, transformation, data quality validation, and analytical data modelling using Snowflake SQL. The project explores fuel trends in the Indian vehicle registration market through a Bronze–Silver–Gold architecture.
+The project explores diesel vehicle registrations and changing fuel trends in India using a **Bronze–Silver–Gold Medallion Architecture**.
 
 ## Project Overview
 
-The objective is to analyse diesel vehicle registrations, understand changes in diesel market share, and explore the growth of alternative fuel technologies across vehicle segments, states and manufacturers.
+The objective is to build a structured Snowflake data pipeline using vehicle registration datasets and create analytical views to examine:
+
+- Diesel registration trends and market share.
+- State-level diesel registration patterns.
+- Fuel preferences across vehicle segments.
+- Manufacturer-level diesel exposure.
+- Growth of CNG, electric and hybrid vehicle registrations.
 
 ## Technology Stack
 
-- Snowflake SQL
-- Snowsight Dashboards
-- Kaggle Dataset
-- GitHub
+- **Cloud Data Platform:** Snowflake
+- **SQL:** Snowflake SQL
+- **Data Loading:** Snowsight Load Data interface
+- **Data Visualisation:** Snowflake Snowsight Dashboards
+- **Source Data:** Kaggle CSV datasets
+- **Version Control:** GitHub
 
 ## Data Source
 
-[Kaggle – Indian Vehicle Registration Data (2020–2025)](https://www.kaggle.com/datasets/aatifahmad123/indian-vehicle-registration-data-202025)
+[Kaggle — Indian Vehicle Registration Data (2020–2025)](https://www.kaggle.com/datasets/aatifahmad123/indian-vehicle-registration-data-202025)
 
-The project uses two datasets:
-- Detailed vehicle registration records.
-- State-level monthly fuel registration aggregates.
+Two datasets from the source are used:
 
-These datasets are analysed separately because they have different levels of detail and coverage.
+1. **Detailed Vehicle Registration Dataset** — vehicle-level registration attributes, including manufacturer, vehicle category, model, fuel type, state and registration period.
+2. **State-Level Monthly Fuel Aggregates** — monthly vehicle registration counts by state and fuel type.
 
-## Data Architecture
+The datasets have different levels of detail and coverage. They are transformed and analysed separately and are not combined or added together.
 
-The project follows a Medallion Architecture:
+## Data Engineering Architecture
 
-| Layer | Purpose |
+The project follows the Medallion Architecture.
+
+| Layer | Implementation | Purpose |
+|---|---|---|
+| Bronze | Raw tables | Store source CSV data with original string values |
+| Silver | Clean views | Type conversion, standardisation and data quality checks |
+| Gold | Analytical views | Fuel-family mapping, market metrics and reporting datasets |
+
+### Data Pipeline
+
+1. Download the source CSV files from Kaggle.
+2. Create the Bronze tables in Snowflake.
+3. Load CSV files into Bronze using Snowsight's Load Data interface.
+4. Create Silver views to clean and standardise the raw data.
+5. Perform data quality and validation checks.
+6. Create Gold analytical views for reporting.
+7. Build visualisations using Snowflake Snowsight dashboards.
+
+## SQL Project Assets
+
+The SQL scripts are organised in the `indian_diesel_market_sql_scripts` directory.
+
+| Folder | Contents |
 |---|---|
-| Bronze | Raw data ingestion |
-| Silver | Data cleaning and standardisation |
-| Gold | Analytical views and business metrics |
+| `bronze/` | Database, schema and raw table definitions |
+| `silver/` | Data cleaning and standardisation views |
+| `gold/` | Analytical view definitions |
+| `data_quality/` | Silver-layer validation and data quality queries |
+| `analysis/` | Gold-layer analytical queries |
 
-## Key Analysis Areas
-
-1. Annual fuel mix and diesel market share.
-2. State-level diesel registration patterns.
-3. Vehicle segment fuel preferences.
-4. Manufacturer-level diesel exposure.
-5. Growth of CNG, electric and hybrid registrations.
+The scripts document the SQL implementation and can be used as a reference for recreating the project in another Snowflake environment.
 
 ## Key Findings
 
-Based on the detailed registration dataset and the defined diesel-relevant market:
+The detailed registration dataset, using the defined diesel-relevant market scope, shows the following changes between 2021 and 2025:
 
-- Diesel share declined from 40.00% in 2021 to 36.65% in 2025.
-- Diesel registrations increased from 41,420 to 56,002.
-- CNG share increased from 8.37% to 17.50%.
-- Electric share increased from 3.53% to 12.11%.
+- Diesel fuel-family share declined from **40.00% to 36.65%**.
+- Diesel registrations increased from **41,420 to 56,002**.
+- CNG share increased from **8.37% to 17.50%**.
+- Electric share increased from **3.53% to 12.11%**.
 - Agricultural tractors and goods carriers remained highly diesel-dependent.
-- Passenger vehicle fuel composition showed increasing adoption of alternative fuel families.
 
-## Dashboard
+The separate monthly aggregate dataset shows diesel market share declining from **10.45% in 2022 to 9.64% in 2025**.
 
-Interactive analysis was developed using Snowflake Snowsight.
+These percentages come from different datasets and analytical scopes and should not be compared directly.
 
-*Dashboard screenshots will be added here.*
+## Snowflake Dashboard
 
-## Methodology and Limitations
+The project includes a Snowflake Snowsight dashboard covering:
 
-- Vehicle counts represent weighted registration counts, not record counts.
+- Annual fuel-mix trends.
+- Diesel registrations and market share.
+- State-level diesel performance.
+- Vehicle-class fuel composition.
+- Manufacturer-level diesel share.
+
+See the exported dashboard documentation:
+
+[View Snowsight Dashboard PDF](docs/Snowsight_Dashboard.pdf)
+
+## Methodology and Data Limitations
+
+- Vehicle counts represent weighted registration counts, not simply the number of source records.
 - Two-wheelers are excluded from the primary diesel-relevant market analysis.
-- Fuel categories are grouped into analytical fuel families.
+- Fuel types are grouped into analytical fuel families. These groupings are project-defined conventions, not official government classifications.
 - Records with unavailable fuel classifications are excluded from fuel-choice share denominators.
-- The dataset is a Kaggle-provided sample and should not be interpreted as a complete representation of India's national vehicle registrations.
-- Fuel-family classifications are analytical conventions, not official government classifications.
+- The monthly aggregate dataset has incomplete coverage for January–March 2020; 2020 is therefore a partial year.
+- The source is a Kaggle-provided dataset and should not be interpreted as a verified census of all vehicle registrations in India.
+- The detailed and monthly aggregate datasets have different scopes and should be analysed separately.
 
-## Project Structure
+## Repository Structure
 
-SQL scripts, dashboard screenshots, methodology documentation and analytical findings will be added as the project develops.
+```text
+Indian-diesel-market-analysis/
+│
+├── README.md
+│
+├── indian_diesel_market_sql_scripts/
+│   ├── bronze/
+│   ├── silver/
+│   ├── gold/
+│   ├── data_quality/
+│   ├── analysis/
+│   └── README.md
+│
+└── docs/
+    └── Snowsight_Dashboard.pdf
+```
 
 ## Author
 
